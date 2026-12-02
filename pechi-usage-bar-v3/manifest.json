@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "ペチちゃんの利用枠メーター",
+  "version": "3.0.0",
+  "description": "チャットの推定トークンと、5時間枠・週間枠の残量とリセットを、ペチちゃんが歩く小さなバーで確認できます。",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*"
+      ],
+      "js": [
+        "reader.js",
+        "encoder.js",
+        "text-count.js",
+        "pet-frames.js",
+        "view.js",
+        "panel.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icon-16.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  }
+}
